@@ -54,7 +54,7 @@ links to local paths or temporary URLs.
 ## After the first push
 
 - Check that both README screenshots render and that the example links work.
-- Inspect the first Actions run. CI is configured for three operating systems;
+- Start **CI** manually to test on all three operating systems;
   local verification alone does not establish those hosted jobs have passed.
 - Optionally add a repository description: “Python/PySide6 molecular drawing,
   reaction pathways, and guided mechanisms.” Suggested topics: `chemistry`,
@@ -77,7 +77,7 @@ than the whole documentation tree. A package build does not publish to PyPI.
 ## Build the Windows installer
 
 The [Windows installer workflow](../.github/workflows/windows-installer.yml)
-runs after relevant source changes and can be started manually in GitHub Actions.
+runs when you select **Run workflow** in GitHub Actions.
 The Windows runner freezes the app with PyInstaller and compiles a per-user
 installer with Inno Setup 6. Before upload, it checks the Start menu shortcut,
 runs the installed app through a SMILES, save/reopen, and PNG/SVG/PDF smoke test,

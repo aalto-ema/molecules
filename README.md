@@ -51,7 +51,7 @@ The installer is for 64-bit Intel/AMD Windows and bundles Python, Qt, and RDKit.
 It installs for your account and adds a Start menu shortcut. You can remove it
 from **Settings → Apps → Installed apps**. The installer is unsigned; download
 it from this repository and use the included SHA-256 checksum to verify the
-file. Artifacts expire after 90 days.
+file. Artifacts expire after 7 days.
 
 ## Run locally from source
 
