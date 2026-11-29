@@ -1,9 +1,16 @@
 name: CI
 
 on:
-  push:
-  pull_request:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - '*.py'
+      - 'tests/**'
+      - '.github/workflows/ci.yml'
+      - 'src/**'
+      - 'pyproject.toml'
+      - 'examples/**'
+      - 'requirements-tested.txt'
 
 permissions:
   contents: read
@@ -20,13 +27,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: ubuntu-latest
-            python: '3.11'
-          - os: macos-latest
-            python: '3.13'
-          - os: windows-latest
-            python: '3.12'
+        include: >-
+          ${{ fromJSON(github.event_name == 'workflow_dispatch'
+            && '[{"os":"ubuntu-latest","python":"3.11"},
+                 {"os":"macos-latest","python":"3.13"},
+                 {"os":"windows-latest","python":"3.12"}]'
+            || '[{"os":"ubuntu-latest","python":"3.11"}]') }}
     env:
       QT_QPA_PLATFORM: offscreen
     steps:
@@ -52,4 +58,5 @@ jobs:
       - name: Full test suite
         run: python -m pytest -q
       - name: Build wheel and source distribution
+        if: github.event_name == 'workflow_dispatch'
         run: python -m build

@@ -2,13 +2,6 @@ name: Windows installer
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - .github/workflows/windows-installer.yml
-      - packaging/windows/**
-      - src/**
-      - pyproject.toml
-      - LICENSE
 
 permissions:
   contents: read
@@ -48,4 +41,4 @@ jobs:
             ${{ steps.build.outputs.installer }}.sha256
           if-no-files-found: error
           compression-level: 0
-          retention-days: 90
+          retention-days: 7
